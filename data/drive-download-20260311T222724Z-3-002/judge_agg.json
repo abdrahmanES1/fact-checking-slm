@@ -1,0 +1,59 @@
+{
+  "n": 50,
+  "winner_counts": {
+    "A": 39,
+    "B": 11
+  },
+  "winner_rates": {
+    "A": 0.78,
+    "B": 0.22
+  },
+  "A_overall_mean": 4.873333333333333,
+  "B_overall_mean": 4.553333333333334,
+  "A_overall_std": 0.17353206817417718,
+  "B_overall_std": 0.31844292375810446,
+  "per_dimension": {
+    "faithfulness": {
+      "A_mean": 4.98,
+      "B_mean": 4.32,
+      "A_std": 0.14142135623730942,
+      "B_std": 0.9354688882139942
+    },
+    "atomicity": {
+      "A_mean": 4.68,
+      "B_mean": 4.32,
+      "A_std": 0.5869325309764035,
+      "B_std": 0.7677159338596797
+    },
+    "self_contained": {
+      "A_mean": 5.0,
+      "B_mean": 4.94,
+      "A_std": 0.0,
+      "B_std": 0.23989793748209526
+    },
+    "verifiability": {
+      "A_mean": 5.0,
+      "B_mean": 4.88,
+      "A_std": 0.0,
+      "B_std": 0.32826072265931605
+    },
+    "non_redundant": {
+      "A_mean": 4.92,
+      "B_mean": 4.48,
+      "A_std": 0.2740475156178699,
+      "B_std": 0.735124590301063
+    },
+    "coverage": {
+      "A_mean": 4.66,
+      "B_mean": 4.38,
+      "A_std": 0.7174216873994129,
+      "B_std": 0.752953368748825
+    }
+  },
+  "claim_count_stats": {
+    "gemini_mean": 14.56,
+    "slm_mean": 11.56,
+    "gemini_std": 6.609084656743322,
+    "slm_std": 6.088329417996436
+  }
+}

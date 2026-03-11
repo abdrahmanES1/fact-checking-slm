@@ -1,0 +1,452 @@
+[
+  {
+    "idx": 0,
+    "base_claim_count": 7,
+    "finetuned_claim_count": 11,
+    "base_faith_nli": 0.786630243062973,
+    "finetuned_faith_nli": 0.5541270293972709,
+    "base_red_nli": 0.20304511512430118,
+    "finetuned_red_nli": 0.011659391690045595
+  },
+  {
+    "idx": 1,
+    "base_claim_count": 9,
+    "finetuned_claim_count": 15,
+    "base_faith_nli": 0.8392749528090159,
+    "finetuned_faith_nli": 0.8169495979944865,
+    "base_red_nli": 0.04259943754489844,
+    "finetuned_red_nli": 0.03818681981259336
+  },
+  {
+    "idx": 2,
+    "base_claim_count": 6,
+    "finetuned_claim_count": 9,
+    "base_faith_nli": 0.9445146322250366,
+    "finetuned_faith_nli": 0.9644228219985962,
+    "base_red_nli": 0.001110437384340912,
+    "finetuned_red_nli": 0.21683272472324056
+  },
+  {
+    "idx": 3,
+    "base_claim_count": 5,
+    "finetuned_claim_count": 8,
+    "base_faith_nli": 0.7818897604942322,
+    "finetuned_faith_nli": 0.9081085473299026,
+    "base_red_nli": 0.0015033140924060717,
+    "finetuned_red_nli": 0.0009024789706018055
+  },
+  {
+    "idx": 4,
+    "base_claim_count": 6,
+    "finetuned_claim_count": 8,
+    "base_faith_nli": 0.7028444608052572,
+    "finetuned_faith_nli": 0.9112678021192551,
+    "base_red_nli": 0.015481055461956808,
+    "finetuned_red_nli": 0.1190717210774892
+  },
+  {
+    "idx": 5,
+    "base_claim_count": 9,
+    "finetuned_claim_count": 16,
+    "base_faith_nli": 0.8199711243311564,
+    "finetuned_faith_nli": 0.6524133756756783,
+    "base_red_nli": 0.11029437195975333,
+    "finetuned_red_nli": 0.2573271646760986
+  },
+  {
+    "idx": 6,
+    "base_claim_count": 5,
+    "finetuned_claim_count": 11,
+    "base_faith_nli": 0.8514746785163879,
+    "finetuned_faith_nli": 0.9557471437887712,
+    "base_red_nli": 0.0022370182326994837,
+    "finetuned_red_nli": 0.026490884108087896
+  },
+  {
+    "idx": 7,
+    "base_claim_count": 6,
+    "finetuned_claim_count": 17,
+    "base_faith_nli": 0.6778846854964892,
+    "finetuned_faith_nli": 0.7925946274224449,
+    "base_red_nli": 0.12889795793550243,
+    "finetuned_red_nli": 0.004722784397445674
+  },
+  {
+    "idx": 8,
+    "base_claim_count": 14,
+    "finetuned_claim_count": 17,
+    "base_faith_nli": 0.6471493914723396,
+    "finetuned_faith_nli": 0.5471350121147492,
+    "base_red_nli": 0.026217353255820593,
+    "finetuned_red_nli": 0.0017643542241250329
+  },
+  {
+    "idx": 9,
+    "base_claim_count": 10,
+    "finetuned_claim_count": 21,
+    "base_faith_nli": 0.9294058084487915,
+    "finetuned_faith_nli": 0.8620606398298627,
+    "base_red_nli": 0.001252799981739372,
+    "finetuned_red_nli": 0.02329287798299144
+  },
+  {
+    "idx": 10,
+    "base_claim_count": 8,
+    "finetuned_claim_count": 16,
+    "base_faith_nli": 0.6379103055223823,
+    "finetuned_faith_nli": 0.6176913087256253,
+    "base_red_nli": 0.0010201440309174359,
+    "finetuned_red_nli": 0.004784528118761955
+  },
+  {
+    "idx": 11,
+    "base_claim_count": 8,
+    "finetuned_claim_count": 7,
+    "base_faith_nli": 0.8718240410089493,
+    "finetuned_faith_nli": 0.8480306608336312,
+    "base_red_nli": 0.028114981425460428,
+    "finetuned_red_nli": 0.13897730027591543
+  },
+  {
+    "idx": 12,
+    "base_claim_count": 0,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": null,
+    "finetuned_faith_nli": null,
+    "base_red_nli": null,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 13,
+    "base_claim_count": 10,
+    "finetuned_claim_count": 12,
+    "base_faith_nli": 0.757095991820097,
+    "finetuned_faith_nli": 0.8436037960151831,
+    "base_red_nli": 0.009924989343562628,
+    "finetuned_red_nli": 0.05363735120772617
+  },
+  {
+    "idx": 14,
+    "base_claim_count": 3,
+    "finetuned_claim_count": 5,
+    "base_faith_nli": 0.982154925664266,
+    "finetuned_faith_nli": 0.9551284193992615,
+    "base_red_nli": 0.02567445271415636,
+    "finetuned_red_nli": 0.0036445185425691305
+  },
+  {
+    "idx": 15,
+    "base_claim_count": 8,
+    "finetuned_claim_count": 13,
+    "base_faith_nli": 0.8024966195225716,
+    "finetuned_faith_nli": 0.84586389706685,
+    "base_red_nli": 0.003485344412183622,
+    "finetuned_red_nli": 0.07647652758392863
+  },
+  {
+    "idx": 16,
+    "base_claim_count": 14,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": 0.6309365457189935,
+    "finetuned_faith_nli": null,
+    "base_red_nli": 0.012685562662747023,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 17,
+    "base_claim_count": 4,
+    "finetuned_claim_count": 8,
+    "base_faith_nli": 0.8889500349760056,
+    "finetuned_faith_nli": 0.870917297899723,
+    "base_red_nli": 0.0007448515098076314,
+    "finetuned_red_nli": 0.07628540197038092
+  },
+  {
+    "idx": 18,
+    "base_claim_count": 7,
+    "finetuned_claim_count": 14,
+    "base_faith_nli": 0.6590303650924138,
+    "finetuned_faith_nli": 0.7268738129309246,
+    "base_red_nli": 0.05553182056506297,
+    "finetuned_red_nli": 0.06589392642074797
+  },
+  {
+    "idx": 19,
+    "base_claim_count": 3,
+    "finetuned_claim_count": 12,
+    "base_faith_nli": 0.9104922413825989,
+    "finetuned_faith_nli": 0.9226341942946116,
+    "base_red_nli": 0.008316485604154877,
+    "finetuned_red_nli": 0.0021554843357686573
+  },
+  {
+    "idx": 20,
+    "base_claim_count": 9,
+    "finetuned_claim_count": 16,
+    "base_faith_nli": 0.4505278476410442,
+    "finetuned_faith_nli": 0.433548002038151,
+    "base_red_nli": 0.032401917068960354,
+    "finetuned_red_nli": 0.002698072194107226
+  },
+  {
+    "idx": 21,
+    "base_claim_count": 10,
+    "finetuned_claim_count": 20,
+    "base_faith_nli": 0.46558569073677064,
+    "finetuned_faith_nli": 0.5399647898972034,
+    "base_red_nli": 0.1478081371868029,
+    "finetuned_red_nli": 0.05716789267025888
+  },
+  {
+    "idx": 22,
+    "base_claim_count": 10,
+    "finetuned_claim_count": 8,
+    "base_faith_nli": 0.8982401072978974,
+    "finetuned_faith_nli": 0.9556832760572433,
+    "base_red_nli": 0.20368291292106733,
+    "finetuned_red_nli": 0.19681585209036712
+  },
+  {
+    "idx": 23,
+    "base_claim_count": 7,
+    "finetuned_claim_count": 11,
+    "base_faith_nli": 0.8223066840853009,
+    "finetuned_faith_nli": 0.797232909636064,
+    "base_red_nli": 0.0008310500582280968,
+    "finetuned_red_nli": 0.08233805250545795
+  },
+  {
+    "idx": 24,
+    "base_claim_count": 12,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": 0.5726897567510605,
+    "finetuned_faith_nli": null,
+    "base_red_nli": 0.18143907123400518,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 25,
+    "base_claim_count": 3,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": 0.925667424996694,
+    "finetuned_faith_nli": null,
+    "base_red_nli": 0.051807916800801955,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 26,
+    "base_claim_count": 9,
+    "finetuned_claim_count": 19,
+    "base_faith_nli": 0.7284107092354033,
+    "finetuned_faith_nli": 0.8669615811423251,
+    "base_red_nli": 0.1709664705946731,
+    "finetuned_red_nli": 0.02805342138009636
+  },
+  {
+    "idx": 27,
+    "base_claim_count": 8,
+    "finetuned_claim_count": 17,
+    "base_faith_nli": 0.6945984587073326,
+    "finetuned_faith_nli": 0.7286654141019372,
+    "base_red_nli": 0.011042759721021866,
+    "finetuned_red_nli": 0.030083717531798518
+  },
+  {
+    "idx": 28,
+    "base_claim_count": 10,
+    "finetuned_claim_count": 18,
+    "base_faith_nli": 0.44912556260824205,
+    "finetuned_faith_nli": 0.43930698227551246,
+    "base_red_nli": 0.0014566809841198847,
+    "finetuned_red_nli": 0.05337005899572331
+  },
+  {
+    "idx": 29,
+    "base_claim_count": 17,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": 0.779740992714377,
+    "finetuned_faith_nli": null,
+    "base_red_nli": 0.029124218915753505,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 30,
+    "base_claim_count": 7,
+    "finetuned_claim_count": 14,
+    "base_faith_nli": 0.4529929661325046,
+    "finetuned_faith_nli": 0.2999612550650324,
+    "base_red_nli": 0.000658519784337841,
+    "finetuned_red_nli": 0.012808486478336687
+  },
+  {
+    "idx": 31,
+    "base_claim_count": 3,
+    "finetuned_claim_count": 13,
+    "base_faith_nli": 0.9028830528259277,
+    "finetuned_faith_nli": 0.7079754408735496,
+    "base_red_nli": 0.002042058816490074,
+    "finetuned_red_nli": 0.0019275642027003835
+  },
+  {
+    "idx": 32,
+    "base_claim_count": 7,
+    "finetuned_claim_count": 14,
+    "base_faith_nli": 0.9395080379077366,
+    "finetuned_faith_nli": 0.8802774798657212,
+    "base_red_nli": 0.30880411913884537,
+    "finetuned_red_nli": 0.24581419423754727
+  },
+  {
+    "idx": 33,
+    "base_claim_count": 8,
+    "finetuned_claim_count": 6,
+    "base_faith_nli": 0.9790225699543953,
+    "finetuned_faith_nli": 0.9849452078342438,
+    "base_red_nli": 0.00815425342079834,
+    "finetuned_red_nli": 0.009790402691578493
+  },
+  {
+    "idx": 34,
+    "base_claim_count": 5,
+    "finetuned_claim_count": 17,
+    "base_faith_nli": 0.9013536095619201,
+    "finetuned_faith_nli": 0.8019112826270216,
+    "base_red_nli": 0.2965375283034518,
+    "finetuned_red_nli": 0.06268604535965577
+  },
+  {
+    "idx": 35,
+    "base_claim_count": 7,
+    "finetuned_claim_count": 19,
+    "base_faith_nli": 0.7945744608129773,
+    "finetuned_faith_nli": 0.8030960238293597,
+    "base_red_nli": 0.028405759150960615,
+    "finetuned_red_nli": 0.10647235248286865
+  },
+  {
+    "idx": 36,
+    "base_claim_count": 6,
+    "finetuned_claim_count": 9,
+    "base_faith_nli": 0.7658987368146578,
+    "finetuned_faith_nli": 0.9130343265003629,
+    "base_red_nli": 0.0006078036337081963,
+    "finetuned_red_nli": 0.006637968598321701
+  },
+  {
+    "idx": 37,
+    "base_claim_count": 6,
+    "finetuned_claim_count": 18,
+    "base_faith_nli": 0.8293351829051971,
+    "finetuned_faith_nli": 0.8150967342986001,
+    "base_red_nli": 0.00865912363709261,
+    "finetuned_red_nli": 0.0547271678224206
+  },
+  {
+    "idx": 38,
+    "base_claim_count": 0,
+    "finetuned_claim_count": 16,
+    "base_faith_nli": null,
+    "finetuned_faith_nli": 0.6673189797438681,
+    "base_red_nli": null,
+    "finetuned_red_nli": 0.09608210751321167
+  },
+  {
+    "idx": 39,
+    "base_claim_count": 9,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": 0.7346478866206275,
+    "finetuned_faith_nli": null,
+    "base_red_nli": 0.020569959073327482,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 40,
+    "base_claim_count": 12,
+    "finetuned_claim_count": 13,
+    "base_faith_nli": 0.7145413582523664,
+    "finetuned_faith_nli": 0.7459299529974277,
+    "base_red_nli": 0.04527243065725391,
+    "finetuned_red_nli": 0.14873047578685844
+  },
+  {
+    "idx": 41,
+    "base_claim_count": 8,
+    "finetuned_claim_count": 15,
+    "base_faith_nli": 0.8374128937721252,
+    "finetuned_faith_nli": 0.8076612571875255,
+    "base_red_nli": 0.028217796880198875,
+    "finetuned_red_nli": 0.019157680271503826
+  },
+  {
+    "idx": 42,
+    "base_claim_count": 5,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": 0.7104252457618714,
+    "finetuned_faith_nli": null,
+    "base_red_nli": 0.0007153895974624902,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 43,
+    "base_claim_count": 3,
+    "finetuned_claim_count": 7,
+    "base_faith_nli": 0.9754338463147482,
+    "finetuned_faith_nli": 0.9662195784705025,
+    "base_red_nli": 0.0005025478167226538,
+    "finetuned_red_nli": 0.27828006821385187
+  },
+  {
+    "idx": 44,
+    "base_claim_count": 5,
+    "finetuned_claim_count": 11,
+    "base_faith_nli": 0.8439074635505677,
+    "finetuned_faith_nli": 0.9575815092433583,
+    "base_red_nli": 0.0015576145437080414,
+    "finetuned_red_nli": 0.13673365840143312
+  },
+  {
+    "idx": 45,
+    "base_claim_count": 10,
+    "finetuned_claim_count": 14,
+    "base_faith_nli": 0.917665320634842,
+    "finetuned_faith_nli": 0.9080597587994167,
+    "base_red_nli": 0.05256163486628793,
+    "finetuned_red_nli": 0.07116882074374839
+  },
+  {
+    "idx": 46,
+    "base_claim_count": 6,
+    "finetuned_claim_count": 18,
+    "base_faith_nli": 0.9543708165486654,
+    "finetuned_faith_nli": 0.8264339019854864,
+    "base_red_nli": 0.003729962966948127,
+    "finetuned_red_nli": 0.026141909533180296
+  },
+  {
+    "idx": 47,
+    "base_claim_count": 8,
+    "finetuned_claim_count": 19,
+    "base_faith_nli": 0.854981541633606,
+    "finetuned_faith_nli": 0.8230358103388234,
+    "base_red_nli": 0.12356917082433938,
+    "finetuned_red_nli": 0.03924654309613336
+  },
+  {
+    "idx": 48,
+    "base_claim_count": 11,
+    "finetuned_claim_count": 0,
+    "base_faith_nli": 0.7137595550580458,
+    "finetuned_faith_nli": null,
+    "base_red_nli": 0.0015137544065840882,
+    "finetuned_red_nli": null
+  },
+  {
+    "idx": 49,
+    "base_claim_count": 13,
+    "finetuned_claim_count": 18,
+    "base_faith_nli": 0.8988065673754766,
+    "finetuned_faith_nli": 0.8655526008870866,
+    "base_red_nli": 0.018830363580491394,
+    "finetuned_red_nli": 0.14748583591103348
+  }
+]

@@ -1,0 +1,458 @@
+{
+  "name": "Index Documents",
+  "nodes": [
+    {
+      "parameters": {
+        "tableId": "documents",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "content",
+              "fieldValue": "={{ $json.content }}"
+            },
+            {
+              "fieldId": "source",
+              "fieldValue": "={{ $json.source }}"
+            },
+            {
+              "fieldId": "embedding",
+              "fieldValue": "={{ $json.embedding }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2608,
+        704
+      ],
+      "id": "776ce936-6772-41db-a75c-806ab2e20818",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "lzWdIJjOxuYSlHts",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"content\": {\n    \"parts\": [{\n      \"text\": \"{{ $json.content }}\"\n    }]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1792,
+        544
+      ],
+      "id": "2fc6b112-cc4d-4468-8c91-3c8b2998e2bc",
+      "name": "Embedings Api",
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "ADngeeCZFj5Acyl7",
+          "name": "HuggingFaceApi account"
+        },
+        "httpBearerAuth": {
+          "id": "BrlalSfPfrjbryGE",
+          "name": "Bearer Auth account"
+        },
+        "googlePalmApi": {
+          "id": "dlicZIEbnMMPFOcs",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c7f7883e-0f3c-4b18-aac3-ffeb6e49c704",
+              "name": "content",
+              "value": "={{$json.content}}",
+              "type": "string"
+            },
+            {
+              "id": "9f7469bb-97a7-4b0b-a749-9eeff04863b0",
+              "name": "source",
+              "value": "={{$json.link}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        704
+      ],
+      "id": "d9b83322-1520-4db9-9577-ab28c4358e59",
+      "name": "Format Metadata"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { url: \"https://feeds.npr.org/1001/rss.xml\" } },\n  { json: { url: \"https://rss.politico.com/politics-news.xml\" } },\n  { json: { url: \"http://feeds.bbci.co.uk/news/world/rss.xml\" } },\n  { json: { url: \"https://www.aljazeera.com/xml/rss/all.xml\" } },\n { json: { url: \"https://news.yahoo.com/rss/\" } },\n   { json: { url: \"https://rss.dw.com/xml/rss-en-all\" } },\n];"
+      },
+      "id": "726b3bd5-9cec-43df-8096-1343e151c096",
+      "name": "Feed List1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT source as url FROM documents",
+        "additionalFields": {}
+      },
+      "id": "b7897098-0152-465f-aed4-a282cdb3a54f",
+      "name": "Get Existing URLs1",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [
+        848,
+        800
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "YIpU6E9oWZTvrCWs",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "link",
+              "field2": "url"
+            }
+          ]
+        },
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "id": "3560bb0b-6fd7-4059-89e3-8660ec48c95a",
+      "name": "Remove Duplicates1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [
+        1152,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        432,
+        688
+      ],
+      "id": "673c77e9-4eb7-4a69-b49f-ef39d5ad6b32",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        560
+      ],
+      "id": "1b48aa1a-b7de-4899-9286-ffae5d384888",
+      "name": "RSS Read"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d1b568cc-5f70-4f7d-ac9f-cee089282e54",
+              "leftValue": "={{ $json.content }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1600,
+        704
+      ],
+      "id": "89a1b3b0-b20f-4748-8ae7-05e6393e7963",
+      "name": "Filter Missing Content"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d1b568cc-5f70-4f7d-ac9f-cee089282e54",
+              "leftValue": "={{ $json.embedding }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "47646083-7646-49f3-a858-bc9e36540b8c",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        2208,
+        704
+      ],
+      "id": "d815e8f8-28e1-4f1c-bbd4-14fb434136a0",
+      "name": "Filter Errors"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1952,
+        704
+      ],
+      "id": "a1b8743c-6552-40ee-9c70-0e3a0c2b4e2a",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"source\": \"{{$json.source}}\",\n  \"content\": \"{{$json.content}}\",\n  \"embedding\": {{ $json.embedding.values }}\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2400,
+        640
+      ],
+      "id": "c12706b1-0f90-4364-b419-7adfdd3f82d7",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Embedings Api": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Metadata": {
+      "main": [
+        [
+          {
+            "node": "Filter Missing Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Feed List1": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing URLs1": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates1": {
+      "main": [
+        [
+          {
+            "node": "Format Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Feed List1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Existing URLs1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Missing Content": {
+      "main": [
+        [
+          {
+            "node": "Embedings Api",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter Errors": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Filter Errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "efc9f2a1-67c3-46cf-8f3e-87d8e871d799",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2cc2e76cf85c515e050b907a99219c1bc400caa87b2b7c99c78f6cf64c56b9b1"
+  },
+  "id": "leI36WCFgPmHMalY",
+  "tags": []
+}

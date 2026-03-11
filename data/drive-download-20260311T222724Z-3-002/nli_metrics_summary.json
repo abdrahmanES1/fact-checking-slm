@@ -1,0 +1,9 @@
+{
+  "n_docs": 50,
+  "gemini_claim_count_mean": 14.56,
+  "slm_claim_count_mean": 11.4,
+  "gemini_faith_nli_mean": 0.7779104005530114,
+  "slm_faith_nli_mean": 0.7888339117619932,
+  "gemini_red_nli_mean": 0.04754398162478947,
+  "slm_red_nli_mean": 0.07229821165799126
+}

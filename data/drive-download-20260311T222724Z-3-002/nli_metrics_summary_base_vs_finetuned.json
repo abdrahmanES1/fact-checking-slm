@@ -1,0 +1,9 @@
+{
+  "n_docs": 50,
+  "base_claim_count_mean": 7.52,
+  "finetuned_claim_count_mean": 11.4,
+  "base_faith_nli_mean": 0.783965524074632,
+  "finetuned_faith_nli_mean": 0.7888339057269679,
+  "base_red_nli_mean": 0.051241842079706564,
+  "finetuned_red_nli_mean": 0.07229820449596931
+}

@@ -1,0 +1,531 @@
+{
+  "name": "Search Documents",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "search",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "177d306c-fafc-4cf7-8ca2-2f9e0ddedf4c",
+      "name": "Webhook",
+      "webhookId": "b7dbdd05-57e2-4b22-a083-359f49aeeb11"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2512,
+        208
+      ],
+      "id": "f5d7c6e5-1442-489a-98a0-146799378163",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1edb1f7-af7f-4856-9f41-c4598bba5415",
+              "name": "query",
+              "value": "={{ $json.body.query }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "63ec4cbd-d011-45e9-8281-a8e153a4e7e2",
+      "name": "Extract Query"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/embedding-001:embedContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"content\": {\n    \"parts\": [{\n      \"text\": \"{{ $json.query }}\"\n    }]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        384,
+        0
+      ],
+      "id": "007c6f2f-bffd-4576-903a-39f7776df657",
+      "name": "Transform Query to Embedings",
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "ADngeeCZFj5Acyl7",
+          "name": "HuggingFaceApi account"
+        },
+        "httpBearerAuth": {
+          "id": "BrlalSfPfrjbryGE",
+          "name": "Bearer Auth account"
+        },
+        "googlePalmApi": {
+          "id": "dlicZIEbnMMPFOcs",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://kjxzndtoqlylsqswjsiu.supabase.co/rest/v1/rpc/match_documents",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "API_KEY"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "match_count",
+              "value": "3"
+            },
+            {
+              "name": "match_threshold",
+              "value": "0.8"
+            },
+            {
+              "name": "query_embedding",
+              "value": "={{ $json.query_embedding }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        768,
+        0
+      ],
+      "id": "12f1a296-38fe-4271-9f34-0a6061fa9cb7",
+      "name": "Search in Our Vector DB",
+      "executeOnce": false,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const query = $('Transform The Data Object').first().json.query\nconst results = $input.all();\n// Format results nicely\nconst formatted = results.map(doc => ({\n  content: doc.json.content,\n  source: doc.json.source,\n  similarity: (doc.json.similarity * 100).toFixed(1) + '%'\n}));\n\nreturn [{\n  json: {\n    query: query,\n    results: formatted,\n    count: formatted.length\n  }\n}];\nreturn results"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2224,
+        208
+      ],
+      "id": "3cc9ee4e-4c33-48c6-8fbe-9f4fb4f6e8fc",
+      "name": "Edit Response Object"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract embedding from Gemini response\nconst query = $('Extract Query').first().json.query\nconst embedding = $input.first().json.embedding.values;\n\nreturn [{\n  json: {\n    query: query,\n    query_embedding: embedding\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "ed365a04-dbc8-496e-a1f9-54f178fc03ec",
+      "name": "Transform The Data Object"
+    },
+    {
+      "parameters": {
+        "query": "={{ $('Extract Query').item.json.query }}",
+        "options": {
+          "topic": "news",
+          "search_depth": "basic",
+          "max_results": 3
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        1488,
+        96
+      ],
+      "id": "f01f20af-b979-40bb-8e4d-1b08a820daf9",
+      "name": "Search",
+      "credentials": {
+        "tavilyApi": {
+          "id": "cKb7ZN8TQI1qaiIm",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nlet vectorDbResults = $(\"Search in Our Vector DB\").all()\nlet webSearchResults = $(\"Search\").all()\nlet results = []\n\nvectorDbResults.forEach(result=>\n  results.push({\n    \"id\": result.json.id,\n    \"content\": result.json.content,\n    \"source\": result.json.source,\n    \"metadata\": result.json.metadata,\n    \"similarity\": result.json.similarity\n  })\n)\n\nwebSearchResults[0].json.results.forEach(webResult => \n  results.push({\n    \"id\": null,\n    \"content\": webResult.content,\n    \"source\": webResult.url,\n    \"metadata\": null,\n    \"similarity\": webResult.score\n  })\n)\n\nreturn results.sort((a, b) => a.similarity > b.similarity ? -1 : 1);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        -144
+      ],
+      "id": "a0133604-c30a-40d8-9d74-161dda67833c",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b9165626-75e1-43c2-9244-6101df8ca987",
+              "leftValue": "1",
+              "rightValue": "1",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        2192,
+        -144
+      ],
+      "id": "4f6d0c23-4fe5-4830-ac21-5d98b5c171b0",
+      "name": "Filter"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1824,
+        -112
+      ],
+      "id": "4508c550-e8ef-4470-94e1-61f13e9952b4",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n\nlet webSearchResults = $(\"Search\").all()\nlet results = []\n\n\nwebSearchResults[0].json.results.forEach(webResult => \n  results.push({\n    \"id\": null,\n    \"content\": webResult.content,\n    \"source\": webResult.url,\n    \"metadata\": null,\n    \"similarity\": webResult.score\n  })\n)\n\nreturn results.sort((a, b) => a.similarity > b.similarity ? -1 : 1);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1664,
+        96
+      ],
+      "id": "a3124c8a-c84d-4a40-8bd3-8eebe1c5c7c5",
+      "name": "Reformat Web Search Results"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f3818b76-e34e-40f6-af9f-e3385e55c7b2",
+              "leftValue": "={{ $json.isEmpty() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1264,
+        -96
+      ],
+      "id": "c852bcd1-9083-4ce9-92fc-4a854f33daa3",
+      "name": "unsure that response is not Empty"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e658cb22-ce99-403a-9686-bb3876fb2af3",
+              "leftValue": "={{ $input.all().length }}",
+              "rightValue": "=2",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        192
+      ],
+      "id": "55ad380e-4d74-4cda-9f0f-ff942297ca18",
+      "name": "If length <= 2",
+      "executeOnce": true,
+      "alwaysOutputData": false
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "accept": "application/json,text/*;q=0.99",
+            "content-type": "application/json",
+            "user-agent": "axios/1.12.0",
+            "content-length": "117",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "host": "SERVER_IP",
+            "connection": "close"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "query": "Construction costs for the Riverside Cultural Center increased by nearly 15% compared to early estimates."
+          },
+          "webhookUrl": "SERVER_IP:5678/webhook/search",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Query": {
+      "main": [
+        [
+          {
+            "node": "Transform Query to Embedings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform Query to Embedings": {
+      "main": [
+        [
+          {
+            "node": "Transform The Data Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search in Our Vector DB": {
+      "main": [
+        [
+          {
+            "node": "If length <= 2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "unsure that response is not Empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Response Object": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform The Data Object": {
+      "main": [
+        [
+          {
+            "node": "Search in Our Vector DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Reformat Web Search Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        []
+      ]
+    },
+    "Reformat Web Search Results": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Edit Response Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "unsure that response is not Empty": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If length <= 2": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Response Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "97ec3d40-d33f-4923-a149-bbfea4d82fde",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2cc2e76cf85c515e050b907a99219c1bc400caa87b2b7c99c78f6cf64c56b9b1"
+  },
+  "id": "Vi2UwQY17Et7m4vK",
+  "tags": []
+}

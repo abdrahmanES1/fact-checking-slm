@@ -1,0 +1,46 @@
+{
+  "config": {
+    "TEST_PATH": "/content/drive/MyDrive/RAG_FACT_CHECK_SYS/evaluation_predictions_V3.json",
+    "N_EXAMPLES": 50,
+    "WARMUP": 5,
+    "TIMEOUT_S": 120,
+    "SLEEP_BETWEEN": 0.0,
+    "GEMINI_MODEL": "gemini-2.5-pro",
+    "GEMINI_USD_PER_1M_INPUT": 1.25,
+    "GEMINI_USD_PER_1M_OUTPUT": 10.0,
+    "VPS_MONTHLY_USD": 7.7,
+    "DAYS_PER_MONTH": 30.0,
+    "VPS_USD_PER_HOUR": 0.010694444444444444,
+    "SLM_ENDPOINT": "http://51.210.104.15:11434/generate",
+    "MAX_NEW_TOKENS": 512,
+    "TEMPERATURE": 0.5
+  },
+  "results": {
+    "gemini": {
+      "system": "Gemini_2.5_Pro",
+      "n": 50,
+      "success": 0,
+      "errors": 50,
+      "error_rate": 1.0,
+      "p50_s": null,
+      "p95_s": null,
+      "mean_s": null,
+      "throughput_art_s": 0.0,
+      "cost_usd_per_doc": null,
+      "cost_usd_per_1k_docs": null
+    },
+    "slm_vps": {
+      "system": "SLM_VPS",
+      "n": 50,
+      "success": 0,
+      "errors": 50,
+      "error_rate": 1.0,
+      "p50_s": null,
+      "p95_s": null,
+      "mean_s": null,
+      "throughput_art_s": 0.0,
+      "cost_usd_per_doc": Infinity,
+      "cost_usd_per_1k_docs": Infinity
+    }
+  }
+}

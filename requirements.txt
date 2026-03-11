@@ -1,0 +1,35 @@
+# Core ML
+torch>=2.0.0
+transformers>=4.40.0
+unsloth
+peft
+trl
+bitsandbytes
+datasets
+accelerate
+
+# Evaluation
+bert-score
+sentence-transformers
+numpy
+pandas
+tqdm
+
+# RAG & LLM integrations
+langchain
+langchain-community
+chromadb
+google-generativeai
+huggingface_hub
+ollama
+
+# Vector store
+supabase
+
+# Web search
+tavily-python
+
+# Serving
+fastapi
+uvicorn
+streamlit

@@ -1,0 +1,41 @@
+{
+  "slm_cpu": [
+    {
+      "claims": [
+        "The U.S. Commission on International Religious Freedom issued a report on Tuesday.",
+        "The U.S. Commission on International Religious Freedom cited 'threats and intimidation' against Chaldo-Assyrians, Sabean-Mandaeans, and Yazidis in Iraq.",
+        "The U.S. Commission on International Religious Freedom wants the U.S. State Department to designate Iraq as a 'country of particular concern'.",
+        "Spokeswoman Judith Ingram stated that designating Iraq as a 'country of particular concern' would draw attention to abuses and encourage a policy response.",
+        "The report from the U.S. Commission on International Religious Freedom states that Chaldo-Assyrians, Mandaeans, and Yazidis have fled Iraq at rates disproportionate to their numbers.",
+        "The report from the U.S. Commission on International Religious Freedom states that Christians, Mandaeans, and Yazidis are targeted because of a struggle for control of disputed northern areas.",
+        "The report from the U.S. Commission on International Religious Freedom cites anti-Christian violence in Mosul this autumn as an example of abuses.",
+        "The report from the U.S. Commission on International Religious Freedom cites election intimidation of non-Muslims in Nineveh province in 2005 as an example of abuses.",
+        "The Iraqi Constitution gives Islam a preferred status, according to the U.S. Commission on International Religious Freedom."
+      ],
+      "latency": 229.04257893562317,
+      "input_tokens": 664,
+      "output_tokens": 285,
+      "success": true,
+      "error": null,
+      "article_id": 0
+    },
+    {
+      "claims": [
+        "Authorities said a 44-year-old Massachusetts man died on Friday when a tree limb weighed down by snow fell on him.",
+        "A blizzard warning was expected to be in effect into Monday for parts of Maine and western Michigan's lower peninsula.",
+        "The weather service said much of Maine was expected to receive between 10 and 18 inches of snow on Sunday and Monday.",
+        "The weather service said wind gusts of up to 45 mph were expected in Maine.",
+        "A Minnesota Department of Transportation spokeswoman said the agency ordered snowplow drivers off the road until Sunday morning in 13 southwest counties due to poor visibility, blowing snow, and wind gusts up to 40 mph.",
+        "Parts of Washington saw 2 to 3 feet of snow last week.",
+        "Two buses carrying 80 people collided on a road in Seattle on Friday and crashed through a metal railing, hanging over a freeway for several hours before being rescued by two trucks."
+      ],
+      "latency": 163.73330354690552,
+      "input_tokens": 751,
+      "output_tokens": 203,
+      "success": true,
+      "error": null,
+      "article_id": 1
+    }
+  ],
+  "gemini": []
+}

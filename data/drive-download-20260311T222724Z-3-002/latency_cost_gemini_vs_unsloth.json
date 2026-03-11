@@ -1,0 +1,29 @@
+{
+  "gemini": {
+    "system": "Gemini_2.5_Pro",
+    "n": 50,
+    "success": 0,
+    "errors": 50,
+    "error_rate": 1.0,
+    "p50_s": null,
+    "p95_s": null,
+    "mean_s": null,
+    "throughput_docs_s": 0.0,
+    "cost_usd_per_doc": null,
+    "cost_usd_per_1k_docs": null
+  },
+  "unsloth": {
+    "system": "SLM_Unsloth_Local",
+    "n": 50,
+    "success": 0,
+    "errors": 50,
+    "error_rate": 1.0,
+    "p50_s": null,
+    "p95_s": null,
+    "mean_s": null,
+    "throughput_docs_s": 0.0,
+    "cost_usd_per_doc": Infinity,
+    "cost_usd_per_1k_docs": Infinity
+  },
+  "gpu_usd_per_hour": 0.42
+}
